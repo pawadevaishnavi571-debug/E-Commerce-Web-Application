@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexShop - Premium E-Commerce</title>
+    <meta name="description" content="A premium e-commerce experience">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="glass">
+        <a href="index.html" class="logo">NexShop</a>
+        <div class="nav-links">
+            <a href="index.html" class="active">Explore</a>
+            <a href="login.html" class="guest-link">Login / Register</a>
+            <a href="orders.html" class="auth-link" style="display: none;">
+                <i class="fas fa-box-open"></i> Orders
+            </a>
+            <a href="cart.html" class="auth-link" style="display: none;">
+                <i class="fas fa-shopping-cart"></i> Cart
+            </a>
+            <a href="#" id="logout-btn" class="auth-link" style="display: none;">
+                <i class="fas fa-sign-out-alt"></i>
+            </a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section class="hero">
+            <h1>Discover the Extraordinary</h1>
+            <p>Elevate your lifestyle with our curated collection of premium products, designed to bring joy and functionality to your everyday.</p>
+            <a href="#products" class="btn btn-primary">Start Shopping</a>
+        </section>
+
+        <section id="products">
+            <h2 style="font-size: 2rem; margin-bottom: 1rem;">Trending Now</h2>
+            <div id="products-grid" class="products-grid">
+                <!-- Products will be loaded here via JS -->
+            </div>
+        </section>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

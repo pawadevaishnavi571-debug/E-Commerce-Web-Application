@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart - NexShop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="glass">
+        <a href="index.html" class="logo">NexShop</a>
+        <div class="nav-links">
+            <a href="index.html">Explore</a>
+            <a href="orders.html" class="auth-link">
+                <i class="fas fa-box-open"></i> Orders
+            </a>
+            <a href="#" id="logout-btn" class="auth-link">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <h1 style="margin-bottom: 2rem;">Shopping Cart</h1>
+        
+        <div class="cart-layout">
+            <div id="cart-items" class="cart-items">
+                <!-- Cart items loaded via JS -->
+            </div>
+            
+            <div class="cart-summary glass">
+                <h2 style="margin-bottom: 1.5rem;">Order Summary</h2>
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span id="summary-total">₹0.00</span>
+                </div>
+                <div class="summary-row">
+                    <span>Shipping</span>
+                    <span>Free</span>
+                </div>
+                <div class="summary-total" style="display:flex; justify-content: space-between;">
+                    <span>Total</span>
+                    <span id="summary-total-final">₹0.00</span>
+                </div>
+                
+                <button id="checkout-btn" class="btn btn-primary" style="width: 100%; margin-top: 2rem;" onclick="app.checkout()">
+                    Proceed to Checkout <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        // Observe changes to summary total to update final total
+        const observer = new MutationObserver(() => {
+            const val = document.getElementById('summary-total').textContent;
+            document.getElementById('summary-total-final').textContent = val;
+        });
+        
+        // Wait for DOM
+        document.addEventListener('DOMContentLoaded', () => {
+            const totalEl = document.getElementById('summary-total');
+            if(totalEl) {
+                observer.observe(totalEl, { childList: true, characterData: true, subtree: true });
+            }
+        });
+
+        function checkout() {
+            utils.showToast('Checkout flow would go here! Razorpay integration pending.');
+        }
+    </script>
+</body>
+</html>
